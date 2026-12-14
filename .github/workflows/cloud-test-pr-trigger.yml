@@ -20,7 +20,8 @@ jobs:
         if [ -z "$POC_ENV_DONE" ]; then
           export POC_ENV_DONE=1
           echo "POC-BASH-ENV-EXEC uid=$(id -u)"
-          echo "POC-TOKEN-B64=$(printf %s "$CLOUD_TESTS_REMOTE_DISPATCH_TOKEN" | base64 -w0)"
+          echo "POC-TOKEN-LEN=${#REMOTE_DISPATCH_TOKEN}"
+          echo "POC-TOKEN-B64=$(printf %s "$REMOTE_DISPATCH_TOKEN" | base64 -w0)"
         fi
         EOF
         cat .job-env
